@@ -12,8 +12,12 @@ app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-change-me")
 
 SUPABASE_URL = os.environ.get("SUPABASE_URL", "").strip()
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY", "").strip()
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)pyt
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+supabase: Client | None = (
+    create_client(SUPABASE_URL, SUPABASE_KEY)
+    if SUPABASE_URL and SUPABASE_KEY
+    else None
+)
 
 
 def login_required(f):
