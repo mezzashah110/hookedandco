@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Hooked &amp; Co.</title>
+  <style>
+    :root {
+      --pink-bg: #fff5f8;
+      --pink-card: #ffffff;
+      --pink-soft: #ffe4ee;
+      --pink-border: #f8c8dc;
+      --pink-accent: #e5739e;
+      --pink-accent-hover: #d45b88;
+      --text-main: #4a2c38;
+      --text-muted: #8b6373;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--pink-bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--pink-card);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 30px rgba(229, 115, 158, 0.12);
+    }
+    .brand-tag {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-accent-hover);
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 28px; font-weight: normal; margin-bottom: 6px; }
+    .subtitle {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+    .flash {
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-border);
+      color: var(--text-main);
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 12px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      background: #fffafc;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--pink-accent);
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--pink-accent);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: var(--pink-accent-hover); }
+    .footer-link {
+      margin-top: 18px;
+      text-align: center;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-link a { color: var(--pink-accent-hover); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="brand-tag">Crochet Notes &amp; Makes</span>
+    <h1>Hooked &amp; Co.</h1>
+    <p class="subtitle">Welcome back to your cozy stitch log and blog post ideas.</p>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <div class="flash">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <label for="email">Email</label>
+      <input id="email" type="email" name="email" placeholder="you@example.com" required />
+
+      <label for="password">Password</label>
+      <input id="password" type="password" name="password" placeholder="••••••••" required />
+
+      <button type="submit">Log In</button>
+    </form>
+
+    <p class="footer-link">
+      New to Hooked &amp; Co.? <a href="{{ url_for('signup') }}">Create an account</a>
+    </p>
+  </div>
+</body>
+</html>

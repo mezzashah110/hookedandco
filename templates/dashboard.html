@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hooked &amp; Co. — Crochet Blog &amp; WIP Log</title>
+  <style>
+    :root {
+      --pink-bg: #fff5f8;
+      --pink-card: #ffffff;
+      --pink-soft: #ffe4ee;
+      --pink-soft-2: #fff0f5;
+      --pink-border: #f8c8dc;
+      --pink-accent: #e5739e;
+      --pink-accent-hover: #d45b88;
+      --text-main: #4a2c38;
+      --text-muted: #8b6373;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--pink-bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 32px 18px;
+    }
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--pink-card);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-tag {
+      display: inline-block;
+      background: var(--pink-soft);
+      color: var(--pink-accent-hover);
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 28px; font-weight: normal; }
+    .meta {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .logout-btn {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--pink-accent-hover);
+      background: var(--pink-soft);
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--pink-border);
+    }
+    .logout-btn:hover { background: var(--pink-border); }
+    .card {
+      background: var(--pink-card);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .add-form {
+      display: flex;
+      gap: 10px;
+    }
+    .add-form input {
+      flex: 1;
+      padding: 11px 14px;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 12px;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      background: #fffafc;
+      color: var(--text-main);
+    }
+    .add-form input:focus {
+      outline: none;
+      border-color: var(--pink-accent);
+    }
+    .btn-primary {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 12px;
+      background: var(--pink-accent);
+      color: #fff;
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--pink-accent-hover); }
+    .section-title {
+      font-size: 18px;
+      font-weight: normal;
+      margin-bottom: 14px;
+    }
+    .post-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .post-item {
+      background: var(--pink-soft-2);
+      border: 1px solid var(--pink-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .post-title {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .post-title.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink-accent-hover);
+      font-weight: 600;
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .btn-small {
+      font-family: system-ui, sans-serif;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--pink-border);
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .btn-small:hover { background: var(--pink-soft); }
+    .empty {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 16px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="brand-tag">Editorial Crochet Log</span>
+        <h1>Hooked &amp; Co.</h1>
+        <p class="meta">Signed in as {{ user_email }}</p>
+      </div>
+      <a class="logout-btn" href="{{ url_for('logout') }}">Log Out</a>
+    </header>
+
+    <div class="card">
+      <form class="add-form" method="POST" action="{{ url_for('add_item') }}">
+        <input
+          type="text"
+          name="title"
+          placeholder="Add a crochet WIP, yarn note, or blog post idea..."
+          required
+        />
+        <button class="btn-primary" type="submit">Post Entry</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">Your Crochet &amp; Blog Entries</h2>
+      {% if items %}
+        <ul class="post-list">
+          {% for item in items %}
+            <li class="post-item">
+              <div class="post-title {% if item.is_done %}done{% endif %}">
+                {{ item.title }}
+                {% if item.is_done %}
+                  <span class="badge">Finished</span>
+                {% else %}
+                  <span class="badge">WIP</span>
+                {% endif %}
+              </div>
+              <div class="actions">
+                <form method="POST" action="{{ url_for('toggle_item', item_id=item.id) }}">
+                  <button class="btn-small" type="submit">
+                    {% if item.is_done %}Mark WIP{% else %}Finish{% endif %}
+                  </button>
+                </form>
+                <form method="POST" action="{{ url_for('delete_item', item_id=item.id) }}">
+                  <button class="btn-small" type="submit">Delete</button>
+                </form>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">No entries yet—add your first stitch note or blog draft above!</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
